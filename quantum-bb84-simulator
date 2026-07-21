@@ -1,0 +1,55 @@
+import random
+
+# 1. محرك أليس
+def generate_alice_bits(length):
+    bits = []
+    bases = []
+    for i in range(length):
+        bits.append(random.choice([0, 1]))
+        bases.append(random.choice(['+', 'X']))
+    return bits, bases
+
+# 2. محرك بوب
+def generate_bob_bases(length):
+    bob_bases = []
+    for i in range(length):
+        bob_bases.append(random.choice(['+', 'X']))
+    return bob_bases
+
+# 3. قياس واستقبال البتات
+def measure_bob_bits(alice_bits, alice_bases, bob_bases):
+    bob_bits = []
+    for i in range(len(alice_bits)):
+        if alice_bases[i] == bob_bases[i]:
+            bob_bits.append(alice_bits[i])
+        else:
+            bob_bits.append(random.choice([0, 1]))
+    return bob_bits
+
+# 4. دالة التصفية واستخراج المفتاح النهائي (دالتكِ الأخيرة!)
+def sift_keys(alice_bits, alice_bases, bob_bases):
+    final_key = []
+    for i in range(len(alice_bits)):
+        if alice_bases[i] == bob_bases[i]:
+            final_key.append(alice_bits[i])
+    return final_key
+
+
+# ==========================================
+# 🚀 التجربة الشاملة للنظام الكمي
+# ==========================================
+length = 10
+
+alice_bits, alice_bases = generate_alice_bits(length)
+bob_bases = generate_bob_bases(length)
+bob_bits = measure_bob_bits(alice_bits, alice_bases, bob_bases)
+
+# استخراج المفتاح السري الصافي
+final_secret_key = sift_keys(alice_bits, alice_bases, bob_bases)
+
+print("🔑 بتات أليس الأصلية :", alice_bits)
+print("🎯 قواعد أليس          :", alice_bases)
+print("🔍 قواعد بوب          :", bob_bases)
+print("📡 بتات بوب المستقبلة :", bob_bits)
+print("--------------------------------------------------")
+print("🛡️ المفتاح السري النهائي الصافي (Final Key):", final_secret_key)
